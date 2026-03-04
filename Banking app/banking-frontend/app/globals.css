@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ad9bb54a;
+  --foreground: #bb34ff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #e9d4ff82;
+  }
+}
+
+body {
+  /* background: var(--background); */
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  /* background-color: #8c458cda */
+}
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    /* ... rest from shadcn ... */
+    --purple-primary: 263 83% 58%; /* #7C3AED */
+    --purple-light: 263 68% 72%; /* #A78BFA */
+  }
+  
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 0 0% 100%;
+  }
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Purple gradients */
+.purple-gradient {
+  background: linear-gradient(to right, hsl(var(--purple-primary)), hsl(var(--purple-light)));
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+/* .logo-item {
+    @apply flex items-center justify-center
+    min-w-[180px] h-[80px]
+    rounded-xl
+    bg-gradient-to-br from-purple-600/20 to-purple-900/40
+    border border-purple-400/20
+    text-purple-200 font-medium
+    backdrop-blur-md
+    shadow-[0_0_20px_rgba(168,85,247,0.15)];
+  } */
+
+    h6 {
+      background: linear-gradient(270deg, #ff0055, #9900a7, #8800ff, #ff00ff);
+      background-size: 600% 600%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 5s ease infinite;
+    }
+    .culu {
+      background: linear-gradient(270deg, #ff0055, #9900a7, #8800ff, #ff00ff);
+      background-size: 600% 600%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 5s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+

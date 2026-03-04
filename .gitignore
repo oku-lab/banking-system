@@ -1,0 +1,12 @@
+# Node modules
+frontend/node_modules
+
+# Next build
+frontend/.next
+
+# Environment files
+.env
+.env.local
+
+# XAMPP or system files
+.DS_Store
